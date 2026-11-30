@@ -3,7 +3,7 @@ layout: post
 date: 2025-06-01 00:00:00-0000
 company: "Adobe Research"
 location: "San Jose, CA, USA"
-date_range: "May 2026 – Present"
+date_range: "May 2026 – Nov 2026"
 website: "https://research.adobe.com/"
 topic: "World Action Models"
 advisors:

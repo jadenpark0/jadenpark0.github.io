@@ -124,7 +124,7 @@
         {%- endif -%}
 
         <!-- Render author -->
-        {%- assign display_last = author.last | remove: '*' | replace: '^', '<sup>*</sup>' -%}
+        {%- assign display_last = author.last | remove: '*' | replace: '^', '<sup>*</sup>' | replace: '†', '<sup>†</sup>' -%}
         {%- if author_is_self -%}
           <strong>
             {{- author.first -}}
