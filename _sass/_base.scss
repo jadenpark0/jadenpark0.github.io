@@ -663,6 +663,42 @@ footer.sticky-bottom {
   margin-bottom: 1rem;
 }
 
+.publication-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 5rem;
+
+  h1, h2 {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  span {
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+}
+
+.publication-heading ~ .publications ol.bibliography > li + li {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 1.25rem;
+}
+
 .topic-filter {
   display: flex;
   flex-wrap: wrap;

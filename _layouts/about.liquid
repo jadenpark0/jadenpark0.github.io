@@ -68,9 +68,11 @@ layout: default
     </div>
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>Selected publications</h2>
-      <p class="section-note">(<sup>*</sup> and <sup>†</sup> denote equal contribution.)</p>
-      {% include selected_papers.liquid %}
+      <div class="publication-heading" id="publications">
+        <h2>Selected publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">View all publications <span aria-hidden="true">→</span></a>
+      </div>
+      {% include publications.liquid selected=true %}
     {% endif %}
 
     <!-- Social -->

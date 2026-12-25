@@ -1,7 +1,12 @@
+<p class="section-note">(<sup>*</sup> and <sup>†</sup> denote equal contribution.)</p>
 <div class="topic-filter" role="group" aria-label="Filter publications by topic"></div>
 
 <div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
+  {% if include.selected %}
+    {% bibliography --group_by none --query @*[selected=true]* %}
+  {% else %}
+    {% bibliography --group_by none %}
+  {% endif %}
 </div>
 
 <script>
@@ -24,18 +29,19 @@
       items.forEach((li) => {
         li.hidden = active !== null && !topicsOf(li).includes(active);
       });
-      filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === active));
+      filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === (active || 'All')));
     };
 
+    topics.unshift("All");
     topics.forEach((t) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'topic-bubble';
       b.dataset.topic = t;
       b.textContent = t;
-      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', t === 'All');
       b.addEventListener('click', () => {
-        active = active === t ? null : t;
+        active = active === t || t === 'All' ? null : t;
         apply();
       });
       filter.appendChild(b);

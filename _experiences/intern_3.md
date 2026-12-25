@@ -5,7 +5,7 @@ company: "Adobe Research"
 location: "San Jose, CA, USA"
 date_range: "May 2026 – Nov 2026"
 website: "https://research.adobe.com/"
-topic: "World Action Models"
+topic: "Self-improvement for World Action Models"
 advisors:
   - name: "Shraman Pramanick"
     url: "https://shramanpramanick.github.io/"
