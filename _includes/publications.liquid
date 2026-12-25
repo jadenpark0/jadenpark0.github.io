@@ -1,3 +1,14 @@
+{% if include.selected %}
+  <div class="publication-heading" id="publications">
+    <h2>Selected publications</h2>
+    <a href="{{ '/publications/' | relative_url }}">View all publications <span aria-hidden="true">→</span></a>
+  </div>
+{% else %}
+  <div class="publication-heading">
+    <h1>Publications</h1>
+    <a href="{{ '/' | relative_url }}#publications"><span aria-hidden="true">←</span> Selected publications</a>
+  </div>
+{% endif %}
 <p class="section-note">(<sup>*</sup> and <sup>†</sup> denote equal contribution.)</p>
 <div class="topic-filter" role="group" aria-label="Filter publications by topic"></div>
 
@@ -32,7 +43,7 @@
       filter.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === (active || 'All')));
     };
 
-    topics.unshift("All");
+    topics.unshift('All');
     topics.forEach((t) => {
       const b = document.createElement('button');
       b.type = 'button';
